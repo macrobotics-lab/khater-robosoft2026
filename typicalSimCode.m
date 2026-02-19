@@ -20,12 +20,13 @@ Vp = 7e-6*h;
 S = 0.0005;
 height = 2.8e-3;
 
+rho = 1000;
 etaN = 0e-3;
 etaf = 5e-3;
 zeta = 0.0;
 
 U_iny = (u1*exp(-(x-L/4).^2/(S))+u2*exp(-(x-L*3/4).^2/(S)));
-U_inx = (u1*(x-L/4).*exp(-(x-L/4).^2/(S))+u2*(x-L*3/4).*exp(-(x-L*3/4).^2/(S)));
+U_inx = (u1*(x-L/4).*exp(-(x-L/4).^2/(S))+u2*(x-L*3/4).*exp(-(x-L*3/4).^2/(S)))/rho;
 
 
 %% Coupled Solve
@@ -36,7 +37,7 @@ N0 = 170/n*ones(n,1);
 options = odeset('MaxOrder',2);
 
 
-[t,u] = ode15s(@(t,u) systemRHS(t,u,n,x,Vp,wo,phimax,phimin,etaf,etaN,h,height, zeta,U_inx,a1,U_iny,EI,Pcr,a3,a4), [0 0.5e4' 1e4], [w0;u0;N0],options);
+[t,u] = ode15s(@(t,u) systemRHS(t,u,n,x,Vp,wo,phimax,phimin,etaf,etaN,h,height, zeta,U_inx,a1,U_iny,EI,Pcr,a3,a4), [0 0.5e4' 1e7], [w0;u0;N0],options);
 
 % Extract Variables 
 w = u(:,1:n);
